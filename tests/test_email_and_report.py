@@ -255,8 +255,7 @@ def test_gemini_summary_uses_configured_flash_lite_model(monkeypatch):
     assert deprecated_parameters.isdisjoint(generation_config)
     assert deprecated_parameters.isdisjoint(generation_config.get("thinkingConfig", {}))
     prompt = calls["json"]["contents"][0]["parts"][0]["text"]
-    assert "你现在扮演一个严格的审稿人" in prompt
-    assert "不要总结这篇论文" in prompt
+    assert "论文标题：Composite polymer electrolyte" in prompt
     assert "它的主要结论是什么？" in prompt
 
 
@@ -331,11 +330,45 @@ def test_gemini_summary_uses_english_prompt_when_configured(monkeypatch):
     )
 
     prompt = calls["json"]["contents"][0]["parts"][0]["text"]
-    assert "You are now acting as a strict reviewer" in prompt
-    assert "do not summarize the paper" in prompt
+    assert "Title: Composite polymer electrolyte" in prompt
     assert "What are its main conclusions?" in prompt
     assert "Answer in English" in prompt
     assert "https://doi.org/10.1000/example" in prompt
+
+
+@pytest.mark.parametrize("language", ["Chinese", "English"])
+def test_gemini_prompt_contains_only_title_doi_and_questions(monkeypatch, language):
+    calls = {}
+
+    def fake_post(url, params=None, json=None, timeout=None):
+        calls["body"] = json
+        return FakeGeminiResponse()
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr("src.summarize_papers.requests.post", fake_post)
+    _gemini_summary(
+        {
+            "title": "Selected paper title",
+            "doi": "10.1000/example",
+            "abstract": "DATABASE_ABSTRACT_NOT_TO_BE_SENT",
+            "venue": "VENUE_NOT_TO_BE_SENT",
+            "published_date": "DATE_NOT_TO_BE_SENT",
+            "url": "https://example.org/extra-link-not-to-be-sent",
+        },
+        {"email": {"language": language}},
+    )
+
+    prompt = calls["body"]["contents"][0]["parts"][0]["text"]
+    assert "Selected paper title" in prompt
+    assert "https://doi.org/10.1000/example" in prompt
+    assert "DATABASE_ABSTRACT_NOT_TO_BE_SENT" not in prompt
+    assert "VENUE_NOT_TO_BE_SENT" not in prompt
+    assert "DATE_NOT_TO_BE_SENT" not in prompt
+    assert "extra-link-not-to-be-sent" not in prompt
+    assert "URL Context" not in prompt
+    assert "Research context" not in prompt
+    assert "研究背景" not in prompt
+    assert all(f"{number}. " in prompt for number in (1, 2, 3))
 
 
 @pytest.mark.parametrize("snake_case", [False, True])
@@ -377,15 +410,14 @@ def test_neon_reads_doi_page_with_high_thinking(monkeypatch, snake_case):
     assert calls["timeout"] == 150
     prompt = calls["body"]["contents"][0]["parts"][0]["text"]
     assert "https://doi.org/10.1000/example" in prompt
-    assert "使用 URL Context 工具读取" in prompt
-    assert "完整 DOI 和标题" in prompt
+    assert "论文标题：Selected paper" in prompt
     assert enriched[0]["analysis"]["conclusion"] == "主要结论"
     assert stats["url_context_requested_count"] == 1
     assert stats["url_context_success_count"] == 1
 
 
 @pytest.mark.parametrize("language", ["Chinese", "English"])
-def test_unconfirmed_page_reading_is_disclosed_in_report(monkeypatch, language):
+def test_answers_are_unchanged_when_page_reading_is_unconfirmed(monkeypatch, language):
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     monkeypatch.setattr("src.summarize_papers.requests.post", lambda *args, **kwargs: FakeGeminiResponse())
     config = {"email": {"language": language}}
@@ -394,9 +426,15 @@ def test_unconfirmed_page_reading_is_disclosed_in_report(monkeypatch, language):
     )
     assert stats["url_context_requested_count"] == 1
     assert stats["url_context_success_count"] == 0
-    expected = "not confirmed" if language == "English" else "未确认网页读取成功"
-    assert all(expected in answer for answer in enriched[0]["analysis"].values())
+    assert enriched[0]["analysis"] == {
+        "problem": "真正要解决的问题",
+        "contribution": "声称的贡献",
+        "conclusion": "主要结论",
+    }
     report = render_markdown_report(enriched, config, run_report={"gemini": stats})
+    assert "真正要解决的问题" in report
+    assert "[Webpage retrieval was not confirmed" not in report
+    assert "【API 未确认网页读取成功" not in report
     assert ("DOI webpage reading" if language == "English" else "DOI 网页读取") in report
 
 
@@ -415,7 +453,7 @@ def test_url_context_is_omitted_when_unavailable(monkeypatch, paper, options):
     monkeypatch.setattr("src.summarize_papers.requests.post", fake_post)
     _gemini_summary(paper, {"gemini": options})
     assert "tools" not in calls["body"]
-    assert "仅依据下方元数据和摘要" in calls["body"]["contents"][0]["parts"][0]["text"]
+    assert "它的主要结论是什么？" in calls["body"]["contents"][0]["parts"][0]["text"]
 
 
 def test_incomplete_analysis_falls_back_instead_of_reporting_success(monkeypatch):
@@ -433,7 +471,7 @@ def test_incomplete_analysis_falls_back_instead_of_reporting_success(monkeypatch
     assert enriched[0]["analysis_source"] == "规则回退"
 
 
-def test_google_search_can_be_disabled_while_reading_open_article_link(monkeypatch):
+def test_google_search_can_be_disabled_without_sending_extra_article_link(monkeypatch):
     calls = {}
 
     def fake_post(url, params=None, json=None, timeout=None):
@@ -447,7 +485,7 @@ def test_google_search_can_be_disabled_while_reading_open_article_link(monkeypat
         {"gemini": {"use_google_search": False}},
     )
     assert calls["body"]["tools"] == [{"url_context": {}}]
-    assert "https://example.org/open-manuscript.pdf" in calls["body"]["contents"][0]["parts"][0]["text"]
+    assert "https://example.org/open-manuscript.pdf" not in calls["body"]["contents"][0]["parts"][0]["text"]
 
 
 def test_gemini_summary_retries_rate_limit(monkeypatch):

@@ -285,6 +285,9 @@ def _gemini_summary(
             LOGGER.warning("Invalid gemini.thinking_level %r; using model default.", thinking_level)
         doi_url = _doi_url(paper.get("doi", "")) or "无"
         use_url_context = bool(gemini_config.get("use_url_context", True) and paper.get("doi"))
+        use_google_search = use_url_context and gemini_config.get("use_google_search", True)
+        article_url = paper.get("url", "")
+        article_url = article_url if isinstance(article_url, str) and article_url.startswith(("https://", "http://")) else ""
         if _is_english(config):
             reading_instruction = (
                 "Before answering, use the URL Context tool to read the DOI URL and the abstract and "
@@ -297,6 +300,13 @@ def _gemini_summary(
                 "Webpage retrieval is unavailable for this request. State that your answers are based only "
                 "on the supplied metadata and abstract, not the full text.\n\n"
             )
+            if use_google_search:
+                reading_instruction += (
+                    "If the DOI page cannot be read, use Google Search with the exact DOI and title to find a "
+                    "public publisher abstract, open-access copy, or author manuscript, verify that it is the "
+                    "same paper, and read that page with URL Context. Distinguish search snippets from "
+                    "retrieved abstract or full text. Do not bypass login or payment requirements.\n\n"
+                )
             prompt = (
                 f"You are now acting as a strict reviewer. For this paper {doi_url}, do not summarize the paper. "
                 "Instead, answer three questions:\n"
@@ -312,6 +322,7 @@ def _gemini_summary(
                 f"Venue: {paper.get('venue')}\n"
                 f"Date: {paper.get('published_date')}\n"
                 f"DOI URL: {doi_url}\n"
+                f"Additional article URL from the database: {article_url or 'Not available'}\n"
                 f"Abstract: {paper.get('abstract')}\n"
                 "Research context: composite solid electrolytes, polymer electrolytes, lithium-ion conduction "
                 "mechanisms, and ceramic filler interface effects."
@@ -325,6 +336,12 @@ def _gemini_summary(
                 if use_url_context else
                 "本次请求无法读取网页，请明确说明回答仅依据下方元数据和摘要，不代表已阅读全文。\n\n"
             )
+            if use_google_search:
+                reading_instruction += (
+                    "如果 DOI 页面不可读，请使用 Google Search 按完整 DOI 和标题寻找出版社公开摘要、"
+                    "开放获取版本或作者手稿，核对为同一篇论文后用 URL Context 阅读对应页面。"
+                    "区分搜索摘要片段、已读取的摘要和全文，不得绕过登录或付费要求。\n\n"
+                )
             prompt = (
                 f"你现在扮演一个严格的审稿人。对于这篇论文 {doi_url}，不要总结这篇论文，"
                 "而是回答三个问题：\n"
@@ -339,6 +356,7 @@ def _gemini_summary(
                 f"期刊：{paper.get('venue')}\n"
                 f"日期：{paper.get('published_date')}\n"
                 f"DOI URL：{doi_url}\n"
+                f"数据库提供的补充文章网址：{article_url or '无'}\n"
                 f"摘要：{paper.get('abstract')}\n"
                 "研究背景：复合固态电解质、聚合物电解质、锂离子传导机理、陶瓷填料界面效应。"
             )
@@ -348,6 +366,8 @@ def _gemini_summary(
         }
         if use_url_context:
             request_body["tools"] = [{"url_context": {}}]
+            if use_google_search:
+                request_body["tools"].append({"google_search": {}})
             if stats is not None:
                 stats["url_context_requested_count"] = int(stats.get("url_context_requested_count", 0)) + 1
         for attempt in range(1, retry_attempts + 1):

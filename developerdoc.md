@@ -136,6 +136,7 @@ gemini:
   model: "gemini-4-neon"
   thinking_level: "high"
   use_url_context: true
+  use_google_search: true
   request_timeout_seconds: 180
   enable_if_key_present: true
   min_interval_seconds: 15
@@ -152,6 +153,8 @@ gemini:
 如果 Gemini 调用失败，程序会自动回退到规则分析，不会中断邮件推送。
 
 程序默认启用 `use_url_context`，将最终推荐论文的 DOI URL 发给 Gemini，并通过官方 URL Context 工具读取 DOI 对应页面的摘要和可公开访问的文章内容，再回答以上三个问题。只在有 DOI 时启用工具；设置为 `false` 时仅分析提供的元数据和摘要。网页存在付费墙或只提供摘要时，提示词要求明确说明依据范围，不能把读取网页等同于阅读全文。
+
+`use_google_search` 默认开启，仅用于最终推荐论文的 AI 阅读阶段。DOI 页面无法读取时，Gemini 可按完整 DOI 和标题寻找公开摘要或作者手稿，核对论文身份后读取公开版本；数据库提供的开放链接也会一并发给 Gemini。设置为 `false` 可禁用此补充检索。两个工具均使用现有 `GEMINI_API_KEY`，不需要新增 Secret；公开版本也可能不可用，此时仍会如实标注限制。
 
 邮件运行报告会列出请求读取和 API 确认读取成功的论文数。日志保留 URL Context 返回的链接与读取状态；API 未确认读取成功时，报告中的三个回答均会添加提示。`request_timeout_seconds` 独立于数据库检索超时，默认 180 秒，以容纳高强度思考和网页读取。
 

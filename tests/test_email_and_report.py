@@ -372,12 +372,13 @@ def test_neon_reads_doi_page_with_high_thinking(monkeypatch, snake_case):
     )
 
     assert "models/gemini-4-neon:generateContent" in calls["url"]
-    assert calls["body"]["tools"] == [{"url_context": {}}]
+    assert calls["body"]["tools"] == [{"url_context": {}}, {"google_search": {}}]
     assert calls["body"]["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "high"}
     assert calls["timeout"] == 150
     prompt = calls["body"]["contents"][0]["parts"][0]["text"]
     assert "https://doi.org/10.1000/example" in prompt
     assert "使用 URL Context 工具读取" in prompt
+    assert "完整 DOI 和标题" in prompt
     assert enriched[0]["analysis"]["conclusion"] == "主要结论"
     assert stats["url_context_requested_count"] == 1
     assert stats["url_context_success_count"] == 1
@@ -430,6 +431,23 @@ def test_incomplete_analysis_falls_back_instead_of_reporting_success(monkeypatch
     assert stats["success_count"] == 0
     assert stats["fallback_count"] == 1
     assert enriched[0]["analysis_source"] == "规则回退"
+
+
+def test_google_search_can_be_disabled_while_reading_open_article_link(monkeypatch):
+    calls = {}
+
+    def fake_post(url, params=None, json=None, timeout=None):
+        calls["body"] = json
+        return FakeGeminiResponse()
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr("src.summarize_papers.requests.post", fake_post)
+    _gemini_summary(
+        {"doi": "10.1000/example", "url": "https://example.org/open-manuscript.pdf"},
+        {"gemini": {"use_google_search": False}},
+    )
+    assert calls["body"]["tools"] == [{"url_context": {}}]
+    assert "https://example.org/open-manuscript.pdf" in calls["body"]["contents"][0]["parts"][0]["text"]
 
 
 def test_gemini_summary_retries_rate_limit(monkeypatch):

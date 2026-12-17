@@ -138,6 +138,8 @@ gemini:
   # Neon supports low, medium, high, xhigh. Empty uses the model default.
   thinking_level: "high"
   use_url_context: true
+  # Find a publicly accessible version by exact DOI if the publisher page is blocked.
+  use_google_search: true
   request_timeout_seconds: 180
   enable_if_key_present: true
   min_interval_seconds: 15

@@ -134,9 +134,11 @@ email:
   use_tls: true
 
 gemini:
-  model: "gemini-3.8-flash"
-  # Empty uses model default. Gemini 3.8 Flash supports low, medium, high.
+  model: "gemini-4-neon"
+  # Neon supports low, medium, high, xhigh. Empty uses the model default.
   thinking_level: "high"
+  use_url_context: true
+  request_timeout_seconds: 180
   enable_if_key_present: true
   min_interval_seconds: 15
   retry_attempts: 2

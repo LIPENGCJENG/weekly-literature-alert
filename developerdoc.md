@@ -133,8 +133,10 @@ easyscholar:
 
 ```yaml
 gemini:
-  model: "gemini-3.8-flash"
-  thinking_level: ""
+  model: "gemini-4-neon"
+  thinking_level: "high"
+  use_url_context: true
+  request_timeout_seconds: 180
   enable_if_key_present: true
   min_interval_seconds: 15
   retry_attempts: 2
@@ -149,13 +151,17 @@ gemini:
 
 如果 Gemini 调用失败，程序会自动回退到规则分析，不会中断邮件推送。
 
+程序默认启用 `use_url_context`，将最终推荐论文的 DOI URL 发给 Gemini，并通过官方 URL Context 工具读取 DOI 对应页面的摘要和可公开访问的文章内容，再回答以上三个问题。只在有 DOI 时启用工具；设置为 `false` 时仅分析提供的元数据和摘要。网页存在付费墙或只提供摘要时，提示词要求明确说明依据范围，不能把读取网页等同于阅读全文。
+
+邮件运行报告会列出请求读取和 API 确认读取成功的论文数。日志保留 URL Context 返回的链接与读取状态；API 未确认读取成功时，报告中的三个回答均会添加提示。`request_timeout_seconds` 独立于数据库检索超时，默认 180 秒，以容纳高强度思考和网页读取。
+
 ### Gemini 参数兼容性
 
 根据 2026-10-07 的 Gemini 参数弃用通知，请求不再发送 `temperature`、`topP` / `top_p`、`topK` / `top_k` 或 `thinkingBudget` / `thinking_budget`。采样设置使用模型默认值，并保留 `responseMimeType: "application/json"` 以获取结构化分析结果。
 
-`gemini.thinking_level` 控制思考等级：留空、设为 `null` 或省略时使用模型默认值；填写 `minimal`、`low`、`medium` 或 `high` 时，通过 `generateContent` 的 `generationConfig.thinkingConfig.thinkingLevel` 发送。支持大小写和首尾空格，无效选项会记录警告并使用默认值。
+`gemini.thinking_level` 控制思考等级：留空、设为 `null` 或省略时使用模型默认值；填写 `minimal`、`low`、`medium`、`high` 或 `xhigh` 时，通过 `generateContent` 的 `generationConfig.thinkingConfig.thinkingLevel` 发送。支持大小写和首尾空格，无效选项会记录警告并使用默认值。
 
-各模型支持的等级不同：当前配置的 `gemini-3.8-flash` 支持 `low`、`medium`（默认）和 `high`，不支持 `minimal`；`gemini-3.1-flash-lite` 支持全部四个等级。切换模型时请核对 [Gemini 官方思考参数文档](https://ai.google.dev/gemini-api/docs/generate-content/thinking)。如果 API 拒绝不支持的等级，程序仍按原有逻辑回退到规则分析。
+当前模型为 `gemini-4-neon`，思考强度设为 `high`；Neon 支持 `low`、`medium`、`high` 和 `xhigh`，不支持 `minimal`。模型功能与账号可用性参见 [Gemini 4 Neon 官方文档](https://aistudio.google.com/docs/models/gemini-4-neon)，网页读取参见 [URL Context 文档](https://ai.google.dev/gemini-api/docs/generate-content/url-context)。如果 API 拒绝不支持的等级，程序仍按原有逻辑回退到规则分析。
 
 ## 本地运行
 

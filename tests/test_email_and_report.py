@@ -260,7 +260,7 @@ def test_gemini_summary_uses_configured_flash_lite_model(monkeypatch):
     assert "它的主要结论是什么？" in prompt
 
 
-@pytest.mark.parametrize("level", ["minimal", "low", "medium", "high", " HIGH "])
+@pytest.mark.parametrize("level", ["minimal", "low", "medium", "high", "xhigh", " HIGH "])
 def test_gemini_summary_sends_configured_thinking_level(monkeypatch, level):
     calls = {}
 
@@ -336,6 +336,100 @@ def test_gemini_summary_uses_english_prompt_when_configured(monkeypatch):
     assert "What are its main conclusions?" in prompt
     assert "Answer in English" in prompt
     assert "https://doi.org/10.1000/example" in prompt
+
+
+@pytest.mark.parametrize("snake_case", [False, True])
+def test_neon_reads_doi_page_with_high_thinking(monkeypatch, snake_case):
+    calls = {}
+
+    class PageResponse(FakeGeminiResponse):
+        def json(self):
+            response = super().json()
+            candidate = response["candidates"][0]
+            candidate["content"]["parts"].insert(0, {"thought": True, "text": "Internal reasoning, not JSON"})
+            if snake_case:
+                candidate["url_context_metadata"] = {"url_metadata": [{
+                    "retrieved_url": "https://doi.org/10.1000/example",
+                    "url_retrieval_status": "URL_RETRIEVAL_STATUS_SUCCESS",
+                }]}
+            else:
+                candidate["urlContextMetadata"] = {"urlMetadata": [{
+                    "retrievedUrl": "https://doi.org/10.1000/example",
+                    "urlRetrievalStatus": "URL_RETRIEVAL_STATUS_SUCCESS",
+                }]}
+            return response
+
+    def fake_post(url, params=None, json=None, timeout=None):
+        calls.update(url=url, body=json, timeout=timeout)
+        return PageResponse()
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr("src.summarize_papers.requests.post", fake_post)
+    enriched, stats = enrich_papers_with_summaries(
+        [{"title": "Selected paper", "doi": "https://doi.org/10.1000/example"}],
+        {"gemini": {"model": "gemini-4-neon", "thinking_level": "high", "request_timeout_seconds": 150}},
+        include_stats=True,
+    )
+
+    assert "models/gemini-4-neon:generateContent" in calls["url"]
+    assert calls["body"]["tools"] == [{"url_context": {}}]
+    assert calls["body"]["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "high"}
+    assert calls["timeout"] == 150
+    prompt = calls["body"]["contents"][0]["parts"][0]["text"]
+    assert "https://doi.org/10.1000/example" in prompt
+    assert "使用 URL Context 工具读取" in prompt
+    assert enriched[0]["analysis"]["conclusion"] == "主要结论"
+    assert stats["url_context_requested_count"] == 1
+    assert stats["url_context_success_count"] == 1
+
+
+@pytest.mark.parametrize("language", ["Chinese", "English"])
+def test_unconfirmed_page_reading_is_disclosed_in_report(monkeypatch, language):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr("src.summarize_papers.requests.post", lambda *args, **kwargs: FakeGeminiResponse())
+    config = {"email": {"language": language}}
+    enriched, stats = enrich_papers_with_summaries(
+        [{"title": "Selected paper", "doi": "10.1000/example"}], config, include_stats=True,
+    )
+    assert stats["url_context_requested_count"] == 1
+    assert stats["url_context_success_count"] == 0
+    expected = "not confirmed" if language == "English" else "未确认网页读取成功"
+    assert all(expected in answer for answer in enriched[0]["analysis"].values())
+    report = render_markdown_report(enriched, config, run_report={"gemini": stats})
+    assert ("DOI webpage reading" if language == "English" else "DOI 网页读取") in report
+
+
+@pytest.mark.parametrize("paper, options", [
+    ({"title": "No DOI"}, {}),
+    ({"doi": "10.1000/example"}, {"use_url_context": False}),
+])
+def test_url_context_is_omitted_when_unavailable(monkeypatch, paper, options):
+    calls = {}
+
+    def fake_post(url, params=None, json=None, timeout=None):
+        calls["body"] = json
+        return FakeGeminiResponse()
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr("src.summarize_papers.requests.post", fake_post)
+    _gemini_summary(paper, {"gemini": options})
+    assert "tools" not in calls["body"]
+    assert "仅依据下方元数据和摘要" in calls["body"]["contents"][0]["parts"][0]["text"]
+
+
+def test_incomplete_analysis_falls_back_instead_of_reporting_success(monkeypatch):
+    class IncompleteResponse(FakeGeminiResponse):
+        def json(self):
+            response = super().json()
+            response["candidates"][0]["content"]["parts"] = [{"text": '{"problem": "only one field"}'}]
+            return response
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr("src.summarize_papers.requests.post", lambda *args, **kwargs: IncompleteResponse())
+    enriched, stats = enrich_papers_with_summaries([{"title": "Selected paper"}], {}, include_stats=True)
+    assert stats["success_count"] == 0
+    assert stats["fallback_count"] == 1
+    assert enriched[0]["analysis_source"] == "规则回退"
 
 
 def test_gemini_summary_retries_rate_limit(monkeypatch):

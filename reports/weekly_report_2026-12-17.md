@@ -2,131 +2,131 @@
 
 Report date: 2026-12-17
 
-This run found 134 candidate papers and recommends 5 high-priority papers after filtering.
+This run found 135 candidate papers and recommends 5 high-priority papers after filtering.
 
-## 1. Coordination chemistry of electrolytes in lithium-oxygen batteries: reactive oxygen intermediates, solvation structures, decomposition pathways, and stabilization strategies
+## 1. Resolving the Ion-Transport/Side-Reaction Trade-off via Anion-Decoy Solvation in Hydrogel Electrolytes for Durable Zinc Batteries
 
-**Authors**: Gebeyehu A.G.
-**Journal/Platform**: Coordination Chemistry Reviews
-**SCI Impact Factor / JCR Quartile**: 25.6 / Q1(EasyScholar)
-**Publication Date**: 2026-12-15
-**DOI**: [https://doi.org/10.1016/j.ccr.2026.218473](https://doi.org/10.1016/j.ccr.2026.218473)
-**Relevance Score**: 1.28/10
-
-### 1. What problem is it really trying to solve?
-
-Access limitation: the DOI page could not be read via URL Context [1.1], the Elsevier Scopus API URL returned only closed-access metadata (PII S0010854526009094, openaccessFlag false) without an abstract, the supplied database abstract is empty, and web search located only bibliographic/citation snippets rather than a public abstract, open-access copy, or manuscript (with the Semantic Scholar record also inaccessible via URL Context). Based strictly on the title and venue (Coordination Chemistry Reviews), the paper addresses electrolyte instability in lithium-oxygen batteries—specifically how reactive oxygen intermediates and electrolyte solvation structures drive electrolyte decomposition pathways, and how those pathways can be mitigated through stabilization strategies. Because neither the abstract nor the full text is available, it cannot be verified which specific electrolyte chemistries (e.g., aprotic liquids, gels, polymers, or solid-state systems) or operating regimes the authors actually target, nor how narrowly they define the core bottleneck.
-
-### 2. What contribution does it claim?
-
-Access limitation: because the article is not open access and neither the full text nor a publisher abstract could be retrieved, the authors' exact claimed contributions cannot be confirmed and cannot be distinguished from what is actually supported by evidence. Bibliographic search snippets verify only that this is a 2026 article in Coordination Chemistry Reviews (Vol. 569, article 218473) by Gebeyehu et al.. Judging solely from the title and review venue, the work appears to claim a coordination-chemistry-centered review linking four topics in lithium-oxygen battery electrolytes: reactive oxygen intermediates, solvation structures, decomposition pathways, and stabilization strategies. Without access to the text, it is impossible to verify whether the authors contribute a new conceptual or mechanistic synthesis, quantitative descriptors, or primarily a catalog of previously reported electrolyte formulations.
-
-### 3. What are its main conclusions?
-
-Access limitation: the paper's main conclusions cannot be reported or evaluated because neither the full text nor an abstract is accessible; the DOI URL and Semantic Scholar page failed to load [1.1, 3.1], the Elsevier API record confirmed closed-access status without providing an abstract, and Google Search returned only bibliographic metadata and citation listings. No specific findings, comparative rankings of stabilization strategies, mechanistic takeaways, or outlook statements are available from the retrieved sources, and any substantive conclusions would have to be invented without textual evidence.
-
-## 2. Battery-integrated internally powered temperature sensors enabled by thermally modulated ion transport in PEO-based solid electrolytes
-
-**Authors**: Li J.
-**Journal/Platform**: Chemical Engineering Journal
-**SCI Impact Factor / JCR Quartile**: 12.8 / Q1(EasyScholar)
-**Publication Date**: 2026-12-15
-**DOI**: [https://doi.org/10.1016/j.cej.2026.184083](https://doi.org/10.1016/j.cej.2026.184083)
-**Relevance Score**: 0.64/10
-
-### 1. What problem is it really trying to solve?
-
-Because direct access to the publisher DOI page failed [1.1] and only the title, keywords, and abstract were retrieved from Xi'an Jiaotong University's institutional repository (not the full text), this assessment is limited to the authors' framing in the abstract. The paper targets two coupled problems: first, an integration bottleneck in conventional temperature sensors where the sensing element and external power supply are physically separate; second, a materials-stability problem inherent to using poly(ethylene oxide) (PEO) solid-state electrolytes for thermally modulated sensing, namely that pure PEO softens, undergoes melt flow, and suffers self-discharge at elevated temperatures.
-
-### 2. What contribution does it claim?
-
-Based strictly on the retrieved repository abstract and metadata—since the paywalled/inaccessible full text could not be read—the authors claim two main contributions: (1) a multifunctional battery-sensor architecture that reuses a single PEO-based solid-state electrochemical component for energy storage, internal power supply, and temperature sensing by exploiting PEO's crystalline-to-amorphous transition (microcrystal melting) to reduce lithium-ion transport barriers and internal resistance, thereby increasing current to an LED for a visual 'temperature to resistance to brightness' readout without an external power source; and (2) incorporation of a rigid polyimide (PI) nanofiber scaffold to constrain PEO chains and suppress melt flow. As reported in the abstract, the authors claim stable operation over 30–120 °C, an intermittent-discharge voltage plateau of about 34 h, impedance resistance sensitivity to 0.1 °C temperature steps under their experimental conditions, and retained capacity and coulombic efficiency after high-temperature cycling. From a reviewer's standpoint, these remain unverified author claims rather than independently corroborated evidence: the abstract omits quantitative capacity, coulombic efficiency, cycle numbers, control data against pure PEO, and evidence showing how resistance changes from temperature are decoupled from state of charge, aging, or thermal hysteresis in the LED output.
-
-### 3. What are its main conclusions?
-
-With the caveat that full-text results and methodology were inaccessible and only the institutional repository abstract was reviewed, the authors' stated conclusions are that reinforcing PEO with a PI nanofiber skeleton suppresses high-temperature softening and self-discharge, enabling stable electrochemical cycling and reliable visual temperature signaling via LED brightness across 30–120 °C. They further conclude that sharing one electrochemical component for both storage and sensing reduces reliance on continuous external power and provides a feasible approach for wide-temperature-range, solid-state battery-based temperature sensing. Strictly distinguishing claims from available evidence, the abstract itself restricts the 0.1 °C step response to impedance measurements under specific experimental conditions rather than visual LED detection, and whether the broader claims of reliability, stable cycling, and practical feasibility are adequately supported cannot be verified without inspecting the full manuscript.
-
-## 3. Synergistic anion competition enables a robust interface in fluorine-free LiNO3-based electrolytes for durable Li metal batteries
-
-**Authors**: Gao Y.
-**Journal/Platform**: Chemical Engineering Journal
-**SCI Impact Factor / JCR Quartile**: 12.8 / Q1(EasyScholar)
-**Publication Date**: 2026-12-15
-**DOI**: [https://doi.org/10.1016/j.cej.2026.184196](https://doi.org/10.1016/j.cej.2026.184196)
-**Relevance Score**: 0.64/10
-
-### 1. What problem is it really trying to solve?
-
-Access limitation: the publisher DOI page (https://doi.org/10.1016/j.cej.2026.184196) could not be read via URL Context [1.1], and the Elsevier Scopus API record returned only minimal bibliographic metadata (PII S1385894726116660) without an abstract; this review therefore relies solely on the abstract of the matching January 2026 preprint (DOI 10.2139/ssrn.7438177) retrieved from ResearchGate,, and neither the peer-reviewed Chemical Engineering Journal full text nor its final published abstract could be verified [1.1],. Based on the preprint abstract, the paper attempts to resolve the transport and interfacial limitations of fluorine-free LiNO3-based liquid electrolytes for lithium metal batteries (LMBs). Although substituting fluorinated lithium salts with LiNO3 is framed around lowering cost, reducing environmental burden, and mitigating Al current-collector corrosion, LiNO3 itself suffers from high lattice energy and poor dissociation, which cause low ionic conductivity and unstable electrode-electrolyte interfaces. The concrete technical problem is thus how to improve salt dissociation/interfacial kinetics and stabilize the Li-metal (and high-voltage cathode) interface in a fluorine-free LiNO3 electrolyte without reintroducing fluorinated components. From the abstract alone, however, it cannot be verified whether bulk ionic conductivity, Al corrosion, cost, or environmental impact are directly tested.
-
-### 2. What contribution does it claim?
-
-Based strictly on the retrieved January 2026 preprint abstract (as the published full text is inaccessible) [1.1],, the authors claim a simple, fluorine-free dual-salt liquid electrolyte consisting of LiBOB as a co-salt with LiNO3 in 1,2-dimethoxyethane (DME). Mechanistically, they claim that competitive anion coordination within the primary Li+ solvation sheath restructures the electrolyte, lowers the desolvation energy barrier, accelerates interfacial ion-transport kinetics, and steers the formation of a robust, inorganic-rich solid electrolyte interphase (SEI). As a reviewer, these mechanistic statements must be treated strictly as unverified claims rather than established findings: without full-text access, there is no inspectable spectroscopic, computational, transport, or surface-characterization evidence supporting solvation-sheath reprogramming, reduced desolvation barriers, or SEI composition. Furthermore, the abstract omits salt concentrations, LiNO3/LiBOB ratios, baseline controls (such as single-salt LiNO3/DME, single-salt LiBOB/DME, or fluorinated benchmarks), and any mechanistic explanation for how a DME-based electrolyte avoids oxidative degradation against high-voltage NCM cathodes. Possible revisions between the January 2026 preprint and the final Chemical Engineering Journal article also cannot be assessed [1.1],,.
-
-### 3. What are its main conclusions?
-
-Relying only on the retrieved preprint abstract rather than the unavailable peer-reviewed full text [1.1],, the authors report three electrochemical outcomes for the LiNO3-LiBOB/DME system: Li | Cu half-cells maintaining >98.5% Coulombic efficiency after 500 cycles, Li || LiFePO4 full cells retaining 81.7% of initial capacity after 350 cycles, and high-voltage Li || NCM full cells maintaining high capacity retention over 200 cycles. From these results, they conclude that dual-anion competition establishes a viable fluorine-free design principle for cost-effective, environmentally benign LMBs without compromising electrochemical performance. Critically, the abstract does not provide sufficient evidence to sustain that overarching conclusion: key testing parameters—including current density, areal capacity, C-rate, cathode loading, N/P ratio, electrolyte volume, upper cutoff voltage, NCM composition, and the quantitative retention value for the Li || NCM cells—are all absent. Even at face value, >98.5% Li | Cu Coulombic efficiency and 81.7% retention after 350 cycles in Li || LiFePO4 do not demonstrate parity with state-of-the-art fluorinated electrolytes without side-by-side controls under practical cell conditions, and broader claims regarding cost, environmental benignity, and Al-corrosion mitigation remain unsubstantiated in the accessible text.
-
-## 4. A bulk-like sulfur electrode exploiting Sn nanoparticles and carbon nanotubes in LiS battery: From structure to electrochemical features
-
-**Authors**: Edoardo Barcaro, Alessio Comini, Giuseppe Antonio Elia, Claudio Gerbaldi, Jusef Hassoun
-**Journal/Platform**: Journal of Energy Storage
-**SCI Impact Factor / JCR Quartile**: 10.7 / Q1(EasyScholar)
-**Publication Date**: 2026-12-15
-**DOI**: [https://doi.org/10.1016/j.est.2026.126131](https://doi.org/10.1016/j.est.2026.126131)
-**Relevance Score**: 0.53/10
-
-### 1. What problem is it really trying to solve?
-
-[Webpage retrieval was not confirmed by the API; this analysis may rely only on metadata or the abstract.] Access limitation: Attempts to read the DOI URL and ScienceDirect pages via URL Context failed [1.1][1.2][1.3], and web search returned no public publisher abstract, preprint, or full text; therefore, this assessment relies solely on the supplied title and fallback database abstract rather than the full manuscript. Based on those limited sources, the paper appears to target the practical fabrication of a high-loading, lean-electrolyte lithium-sulfur (Li-S) cathode without relying on complex, costly, or organic-solvent-intensive electrode processing. Specifically, it attempts to make a simple 'bulk-like' elemental sulfur composite function at a practical sulfur loading (4 mg cm^-2) and relatively low electrolyte-to-sulfur ratio (6 uL mg^-1, indicating a liquid-electrolyte Li-S cell) using aqueous slurry casting with a polyethylene oxide (PEO) binder, while mitigating electrode limitations through small Sn nanoparticle additions and a multiwalled carbon nanotube (MWCNT) coating on the Al current collector. However, the abstract does not clearly define the specific electrochemical failure mechanisms being solved or establish a baseline benchmark problem, and those details cannot be verified without the full text.
-
-### 2. What contribution does it claim?
-
-[Webpage retrieval was not confirmed by the API; this analysis may rely only on metadata or the abstract.] Access limitation: Only the supplied title and fallback database abstract could be examined because the DOI and publisher pages were inaccessible [1.1][1.2][1.3] and no public copy was found. The authors claim four main contributions: (1) synthesizing bulk-like elemental sulfur composites with varying Sn nanoparticle contents and showing via XRD Rietveld refinement that Sn content alters sulfur unit-cell parameters and crystallite size; (2) characterizing composite thermal behavior via TGA under N2 flow, reporting a slight upward shift in sulfur vapor removal temperature promoted by Sn and an unexpected removal of the metal by the gas stream near 900 °C attributed to sulfur moieties; (3) fabricating an aqueous-processed cathode from the 5 wt.% Sn composite with a PEO binder on an MWCNT-layered Al current collector and demonstrating >100 cycles at 600 mAh g^-1 (2.5 mAh cm^-2) under 4 mg cm^-2 sulfur loading and 6 uL mg^-1 E/S ratio; and (4) proposing low economic impact and environmental compatibility for the synthesis, materials, and processing. From a strict reviewer perspective, what is supported in the abstract is limited to descriptive reporting of structural/thermal observations and a single set of headline cell metrics for one composition (5 wt.% Sn). The abstract provides no quantitative XRD or TGA values, no control experiments (such as Sn-free sulfur, other Sn concentrations in cells, or uncoated Al) to separate the role of Sn nanoparticles from that of the MWCNT layer, no rate or Coulombic efficiency data, and no economic or environmental assessment to substantiate the cost and sustainability claims; whether the full paper supplies this evidence cannot be verified.
-
-### 3. What are its main conclusions?
-
-[Webpage retrieval was not confirmed by the API; this analysis may rely only on metadata or the abstract.] Access limitation: Because the DOI and ScienceDirect pages could not be retrieved [1.1][1.2][1.3] and no accessible full text was located, this evaluation is restricted to the supplied title and fallback abstract. The authors' main conclusions are that: (1) Sn nanoparticle content measurably affects the lattice parameters and crystallite size of sulfur and slightly increases the temperature of sulfur vaporization under N2, while sulfur moieties facilitate Sn removal by gas flow around 900 °C; (2) the lowest-metal composite (5 wt.% Sn), cast in water with a PEO binder onto an MWCNT-enhanced Al current collector, enables Li-S cycling beyond 100 cycles at 600 mAh g^-1 (2.5 mAh cm^-2) with 4 mg cm^-2 sulfur loading and 6 uL mg^-1 E/S ratio; and (3) expected low synthesis cost and environmentally compatible materials and processing make this bulk-like composite a sustainable candidate for next-generation energy storage. Strictly distinguishing evidence from claims based on the abstract alone, only the basic operational feasibility of this specific 5 wt.% Sn / PEO / MWCNT-Al cell under the reported loading and E/S ratio is backed by concrete figures—and even those lack critical qualifiers such as C-rate, capacity retention definition, and Coulombic efficiency. By contrast, the link between the reported structural/thermal features and electrochemical performance is not demonstrated in the abstract, and the conclusion regarding economic viability and sustainability is explicitly speculative ('expected', 'suggest') rather than empirically supported in the available text.
-
-## 5. Hierarchical Control of Proton Transport and Interfacial Reactions in Graphene Oxide Membranes for Room-Temperature Carbon Monoxide Sensing
-
-**Authors**: Tatsuki Tsugawa, Koki Akiba, Yoshinobu Yamaguchi, Taro Ueda, Takeo Hyodo
+**Authors**: Xiaoxiao Li, Bo Zhang, Yang Gao, Ran Wang, Zelin Lv, Yongle Yan et al.
 **Journal/Platform**: ACS Applied Materials & Interfaces
 **SCI Impact Factor / JCR Quartile**: 8 / Q1(EasyScholar)
 **Publication Date**: 2026-12-17
-**DOI**: [https://doi.org/10.1021/acsami.6c21265](https://doi.org/10.1021/acsami.6c21265)
+**DOI**: [https://doi.org/10.1021/acsami.6c18588](https://doi.org/10.1021/acsami.6c18588)
 **Relevance Score**: 0.4/10
 
 ### 1. What problem is it really trying to solve?
 
-Access limitation: The DOI URL (https://doi.org/10.1021/acsami.6c21265) could not be retrieved via URL browsing [1.1], and the ACS Applied Materials & Interfaces ASAP listing confirms that the December 17, 2026 article by Tsugawa et al. is subscription-only and exposes only bibliographic metadata without the abstract or full text. Because no open-access manuscript was found in search results, this evaluation relies solely on the title and fallback database abstract and cannot verify full-text background, data, or controls. On that limited basis, the paper addresses a materials-and-interface engineering problem for room-temperature (RT), low-power mixed-potential carbon monoxide (CO) sensors using proton-conducting graphene oxide (GO) membranes as solid electrolytes: specifically, how to control and raise sensing performance by clarifying (1) the relative roles of membrane thickness, in-plane defects (nanopores), and interlayer spacing in governing proton transport across laminate GO membranes, and (2) how redox reactions at the interface between metal-oxide-modified Pt sensing electrodes and the GO electrolyte dictate the polarity and magnitude of the mixed-potential response. Without full-text access, the concrete baseline shortcomings of prior RT GO-based or mixed-potential CO sensors that motivated this study (such as quantitative sensitivity deficits, cross-sensitivity, or response kinetics) cannot be verified.
+Based solely on the title in the ACS Applied Materials & Interfaces ASAP listing (published December 17, 2026, by Xiaoxiao Li et al.), the paper aims to address the trade-off between ion transport and side reactions in hydrogel electrolytes for zinc batteries. More detailed problem framing cannot be verified because the abstract and full text at https://doi.org/10.1021/acsami.6c18588 are behind a subscription barrier and are not publicly indexed.
 
 ### 2. What contribution does it claim?
 
-Access limitation: Because the DOI page was inaccessible [1.1] and the publisher ASAP page is paywalled, only the authors' stated contributions in the fallback abstract can be assessed, not the underlying evidence. The authors claim a hierarchical design strategy for RT mixed-potential CO sensors that couples atomic-scale proton transport pathways, laminate membrane thickness, and electrode-interface redox chemistry. Specifically, they report: (1) comparing GO membranes (5-20 um thick) synthesized via modified Hummers' (H-GO) and modified Brodie's (B-GO) methods—differing in nanopore density and proton conductivity—paired with a 15 wt % Bi2O3-added Pt sensing electrode; (2) showing that replacing the Bi2O3 additive with 15 wt % CeO2 in the Pt sensing electrode flips the CO response from positive to negative; (3) conducting mechanistic probes using XPS and sulfuric acid addition to H-GO to link the positive mixed potential in the Bi2O3 system to Bi-species reduction during CO exposure; and (4) demonstrating an optimized sensor with concentration-dependent responses across 75-300 ppm CO, sustained response over 50-70% relative humidity (RH), and claimed long-term stability. From a strict reviewer's perspective, these claims cannot be substantiated from the abstract alone: no quantitative figures are provided for proton conductivity, nanopore density, interlayer spacing, potential response amplitude, detection limit, response/recovery times, selectivity against interfering gases, or stability test duration/drift. Furthermore, comparing two distinct synthesis routes (H-GO vs. B-GO) introduces potential confounding chemical differences (beyond nanopore density) that cannot be audited without full-text characterization, and the abstract offers no mechanistic evidence for the negative response observed with Pt(CeO2).
+Based solely on the title in the journal's ASAP listing, the study introduces an "anion-decoy solvation" approach in hydrogel electrolytes to resolve the ion-transport/side-reaction trade-off for durable zinc batteries. The specific claimed contributions—including the exact materials, decoy anion chemistry, hydrogel design, and mechanistic claims—cannot be verified because neither the abstract nor the full text is accessible.
 
 ### 3. What are its main conclusions?
 
-Access limitation: Neither the DOI page [1.1] nor the subscription-restricted full text on ACS Publications could be read, so these conclusions reflect only what is stated in the fallback abstract, separated from what can actually be verified. Empirically, the authors report that H-GO exhibits higher proton conductivity than B-GO and yields a larger CO response magnitude as membrane thickness decreases from 20 to 5 um when paired with Pt(Bi2O3); that Pt(Bi2O3) and Pt(CeO2) electrodes produce positive and negative CO responses, respectively; and that an optimized sensor responds monotonically across 75-300 ppm CO, maintains response within 50-70% RH, and displays long-term stability. Interpretively, the authors conclude that (1) out-of-plane proton transport through in-plane nanopores and shortened cross-membrane proton transport distances are critical determinants of CO response magnitude; (2) reduction of Bi species upon CO exposure likely contributes to generating the positive mixed potential in the Bi2O3-based sensor (framed cautiously as 'suggested' by XPS and H2SO4-addition experiments); and (3) hierarchical control over atomic-scale proton pathways, laminate transport distance, and interfacial redox reactions is an effective strategy for improving RT CO sensing. As a reviewer, these conclusions remain only partially supported by the available text: the role of interlayer spacing is mentioned as investigated but absent from the reported findings, the causal isolation of nanopores from other synthesis-dependent H-GO/B-GO differences and the reversibility of Bi reduction cannot be verified without full-text data, and the practical significance of the sensor performance cannot be evaluated given the relatively high concentration window (75-300 ppm), narrow humidity window (50-70% RH), and lack of quantitative selectivity, kinetics, and stability metrics in the abstract.
+The main conclusions and supporting experimental or quantitative findings cannot be determined because the abstract and full text of this December 17, 2026 ACS Applied Materials & Interfaces ASAP article are currently inaccessible due to paywall/access restrictions and lack of public indexing beyond its bibliographic listing.
+
+## 2. Raman Signatures of Lithium Ion Dynamics in LLZO Garnet Electrolytes: Atomistic Insights from MD-Raman Calculations
+
+**Authors**: Takeru Miyagawa, W. H. O'Leary, Manuel Grumet, Hyunwon Chu, Jennifer L. M. Rupp, Waldemar Kaiser et al.
+**Journal/Platform**: ACS Applied Materials & Interfaces
+**SCI Impact Factor / JCR Quartile**: 8 / Q1(EasyScholar)
+**Publication Date**: 2026-12-16
+**DOI**: [https://doi.org/10.1021/acsami.6c16086](https://doi.org/10.1021/acsami.6c16086)
+**Relevance Score**: 0.4/10
+
+### 1. What problem is it really trying to solve?
+
+Although Raman spectroscopy is widely used to distinguish the poorly conductive tetragonal phase (t-LLZO) from the highly conductive cubic phases (c-LLZO and Ta-LLZO) of lithium lanthanum zirconate (LLZO) solid electrolytes, the atomistic origin of their spectral differences and the direct microscopic link to Li-ion transport remain unresolved. Conventional experimental peak assignments rely on static crystallographic symmetries and averaged structural motifs, while standard first-principles harmonic phonon-mode Raman calculations fail in fast-ion conductors where strong anharmonicity, structural disorder, and continuous Li-ion diffusion invalidate a fixed equilibrium reference structure.
+
+### 2. What contribution does it claim?
+
+The paper establishes an explicit atomistic connection between Li-ion dynamics and experimental Raman signatures by applying an MD-Raman workflow—combining machine-learning molecular dynamics (MLMD) with density functional perturbation theory (DFPT) polarizability time-correlation calculations—to t-LLZO, c-LLZO, and Ta-LLZO and directly validating the results against experimental spectra. By moving beyond harmonic approximations and combining crystallographic site-resolved vibrational density of states (VDOS) with symmetry-resolved Raman tensor decomposition into point-group irreducible representations, the authors overcome ambiguous conventional single-mode peak assignments and demonstrate how Raman spectroscopy can transition from empirical phase identification to an interpretable microscopic probe of Li-ion dynamics across solid electrolytes.
+
+### 3. What are its main conclusions?
+
+The authors conclude that contrasting Li-ion transport behaviors—non-diffusive rigid vibrations in t-LLZO versus fast concerted diffusion in c-LLZO and hopping-dominated diffusion in Ta-LLZO—directly govern the Raman spectra. Specifically: (1) t-LLZO's ordered, three-site Li sublattice yields sharp mid-frequency peaks (250–500 cm^-1), whereas dynamic disorder and rapid Li exchange across merged octahedral sites in c-LLZO and Ta-LLZO broaden these Li-dominated modes into a continuum while leaving rigid host-lattice modes (such as the ~640 cm^-1 A1g ZrO6 stretch) sharp; (2) the ~420 cm^-1 peak, originating primarily from ordered octahedral Li(3) and Li(2) sites in t-LLZO, shifts and disappears as a resolved feature when those sites merge in the cubic phases, serving as a diagnostic marker of the nonconductive tetragonal phase, while a ~730 cm^-1 O–Ta–O band uniquely marks Ta incorporation without reintroducing tetragonal channels; (3) Raman central peaks are absent in conductive c-LLZO and Ta-LLZO because Li+ ions diffuse along well-defined crystallographic pathways that largely preserve lattice symmetry and Raman selection rules rather than exhibiting liquid-like disorder; and (4) symmetry decomposition reveals that sharp mid-frequency peaks in t-LLZO stem from lower-symmetry B1g and B2g channels that vanish in the higher average cubic symmetry (leaving Eg and T2g channels), and that experimental Raman peaks do not correspond to single normal modes or single symmetry species but instead arise from overlapping contributions of multiple symmetry-allowed channels (for example, the ~365 cm^-1 c-LLZO feature combines 60% Eg, 22% A1g, and 19% T2g).
+
+## 3. Janus Quasi-Solid Electrolyte for Decoupled Interphase Regulation in 4.6 V NMC811||JQSCPE||g-C3N4@ LiAl Lithium-Metal Batteries
+
+**Authors**: Varshni S.S.
+**Journal/Platform**: Energy and Fuels
+**SCI Impact Factor / JCR Quartile**: 6 / Q1(EasyScholar)
+**Publication Date**: 2026-12-10
+**DOI**: [https://doi.org/10.1021/acs.energyfuels.6c04898](https://doi.org/10.1021/acs.energyfuels.6c04898)
+**Relevance Score**: 0.3/10
+
+### 1. What problem is it really trying to solve?
+
+The paper addresses the fundamental interfacial incompatibility in high-energy-density lithium-metal batteries (LMBs) pairing high-voltage Ni-rich layered oxide cathodes (NMC811 operating up to 4.6 V) with lithium-metal anodes. A single homogeneous electrolyte faces conflicting requirements at the two electrodes: the lithium-metal anode demands reduction-resistant chemistry to prevent unstable solid-electrolyte interphase (SEI) evolution, heterogeneous Li+ flux, parasitic reactions, dead lithium formation, high polarization, and dendrite growth, whereas highly delithiated NMC811 surfaces at high voltage require oxidation-resistant chemistry to suppress electrolyte oxidation, surface reconstruction, transition-metal dissolution, oxygen loss, and intergranular cracking. Furthermore, rigid ceramic solid electrolytes like bare LLZO suffer from poor interfacial contact and high interfacial resistance, while existing Janus electrolytes generally rely on structural asymmetry rather than deliberate chemical decoupling of salt-derived interfacial reactions.
+
+### 2. What contribution does it claim?
+
+The authors propose an integrated, spatially decoupled interphase-engineering strategy comprising three main elements: (1) a Janus quasi-solid composite polymer electrolyte (JQSCPE) built on an LLZO/PVDF-HFP framework that incorporates LiNO3 on the anode-facing side to promote nitrogen-containing, reduction-stable SEI formation near 0 V and lithium phytate (LP) on the cathode-facing side to promote phosphate-rich, oxidation-stable cathode-electrolyte interphase (CEI) formation up to 4.6-4.8 V; (2) a thin (~18 um active layer) g-C3N4-functionalized LiAl alloy anode on Cu (g-C3N4@LiAl@Cu), which combines lithiophilic LiAl alloying for uniform nucleation with a g-C3N4 artificial SEI layer to homogenize Li+ flux and foster an inorganic-rich (LiF/Li3N) interphase; and (3) an aqueous-processed CMC-SBR/lithium-phytate binder for the NMC811 cathode to reinforce phosphate-rich CEI formation and cycling stability. The study supports these designs with electrochemical testing, morphological analysis, and depth-resolved/post-mortem XPS while explicitly noting limitations regarding unverified complete interlayer segregation, lack of reversed-orientation controls, and unisolated component-specific contributions.
+
+### 3. What are its main conclusions?
+
+The study concludes that combining spatially differentiated electrolyte chemistry (JQSCPE) with complementary anode and cathode interface modifications provides a viable strategy for mitigating the contrasting interfacial challenges of 4.6 V NMC811 lithium-metal batteries. Specifically, JQSCPE lowers bulk and double-layer resistances, achieves a high Li+ transference number of 0.75 (compared to 0.22 for QSCPE-A and 0.60 for QSCPE-C), delays anodic oxidation onset, and sustains symmetric cycling up to 5 mA cm^-2 under the tested conditions. Depth-resolved and post-mortem XPS confirm chemically differentiated interphases enriched in nitrogen-containing inorganic species (LiNxOy/Li3N/LiF) on the anode-facing side and phosphate/fluoride-rich species (LiPOxFy/PO4^3-/Li-O-P/LiF) on the cathode-facing side. The g-C3N4@LiAl@Cu anode delivers stable lithium plating/stripping for over 2200 h in liquid electrolyte (with ~3-5 mV overpotential) and approximately 1070 h with JQSCPE at 0.1 mA cm^-2, while the aqueous CMC-SBR/lithium-phytate binder improves NMC811 capacity retention to 93.5% after 200 cycles at 0.5 C (vs. 64.5% for PVDF-NMP). Finally, the NMC811||JQSCPE||g-C3N4@LiAl full cell operates up to 4.6 V and retains approximately 90% capacity after 50 cycles at 0.1 C, though the authors conclude that further cathode-specific characterization, impedance measurements, and component-specific control experiments are still required to isolate individual mechanisms and confirm long-term stability at 4.6 V.
+
+## 4. Defect-Edge Chemistry Couples Lithium-Ion Accumulation to Cross-Plane Penetration in Hexagonal Boron Nitride
+
+**Authors**: Wen-hua Jiang, Ran Jia, Fu‐Quan Bai, Heyang Zhang, Jian Wang, Chuipeng Kong
+**Journal/Platform**: Langmuir
+**SCI Impact Factor / JCR Quartile**: 4.4 / Q2(EasyScholar)
+**Publication Date**: 2026-12-16
+**DOI**: [https://doi.org/10.1021/acs.langmuir.6c06440](https://doi.org/10.1021/acs.langmuir.6c06440)
+**Relevance Score**: 0.22/10
+
+### 1. What problem is it really trying to solve?
+
+Pristine hexagonal boron nitride (h-BN) is promising as a chemically inert, mechanically robust protective interfacial layer to mitigate interfacial instability, dendrite growth, and contact loss on lithium metal anodes in solid-state lithium batteries, but pristine h-BN is impermeable to Li+ ions. Consequently, cross-plane Li+ transport must proceed through atomic-scale defects such as vacancies and grain boundaries, yet the microscopic connections among local defect-edge chemistry, ion accumulation (and potential trapping), and actual cross-plane penetration remain unclear. The paper aims to identify the fundamental atomic-scale factors governing Li+ penetration through defective h-BN, moving beyond oversimplified explanations based solely on pore size or a single static energy barrier.
+
+### 2. What contribution does it claim?
+
+Using density functional theory (DFT), the authors present a hierarchical computational framework that integrates one-dimensional surface-normal and two-dimensional in-plane potential-energy-surface (PES) mapping, electronic-structure analyses (Bader charge and electron localization function), multi-ion loading calculations, and charged-system ab initio molecular dynamics (AIMD) simulations across ten systematically selected representative vacancy and Stone-Wales grain-boundary models in h-BN. Through controlled geometric and chemical comparisons across these defects, the study establishes a unified, coupled mechanism for cross-plane Li+ penetration that links defect-edge electrostatics and chemistry, spatially extended local ion accumulation, saturation-driven destabilization, electrostatic driving, and dynamic structural responses of the defect edges.
+
+### 3. What are its main conclusions?
+
+First, pore size alone fails to account for Li+ accessibility; defect-edge composition, electrostatics, and local bonding/coordination critically determine whether Li+ can approach and settle at a defect, producing three distinct surface-normal PES topologies (barrier-type, concave/adsorption-type, and flat-basin-type). Specifically, negatively charged N-terminated edges (such as B1N0, with an apparent barrier of 1.78 eV) stabilize Li+ through Coulomb attraction and electron-density polarization, whereas positively charged B-terminated edges of comparable size (such as B0N1, with a 5.41 eV barrier) strongly repel Li+, and isolated N sites or delocalized B-Li-B regions stabilize Li+ more effectively than bridged N pairs. Second, in-plane PES maps reveal spatially extended Li+ accumulation regions, and multi-ion calculations demonstrate that local saturation destabilizes strongly bound Li+ states and promotes outward expulsion rather than inevitably locking ions in permanent traps. Third, AIMD simulations of charged bilayer h-BN/Li systems confirm that these accumulated ions can undergo genuine cross-layer penetration accompanied by a pronounced out-of-plane structural response of N-rich defect edges. Overall, cross-plane Li+ transport across defective h-BN is governed not by pore geometry or a single static barrier alone, but by the coupled action of defect-edge chemistry and electrostatics, local multi-ion accumulation, electrostatic driving, and dynamic structural flexibility.
+
+## 5. Spatially Resolved p4D Aging Model Linking Interdependent Degradation Mechanisms to Knee and End-of-Life Prediction
+
+**Authors**: Emmanuel Yerumoh, Francisco Fernandez, Lalan-Kumar Singh, Mohamed Ati, Alejandro A. Franco
+**Journal/Platform**: Journal of The Electrochemical Society
+**SCI Impact Factor / JCR Quartile**: 3.7 / Q2(EasyScholar)
+**Publication Date**: 2026-12-16
+**DOI**: [https://doi.org/10.1149/1945-7111/aecfb2](https://doi.org/10.1149/1945-7111/aecfb2)
+**Relevance Score**: 0.18/10
+
+### 1. What problem is it really trying to solve?
+
+Forecasting lithium-ion battery lifetime, degradation trajectories, and end-of-life—particularly nonlinear capacity fade phenomena such as the capacity knee and sudden-death behavior—is difficult because batteries age through complex, nonlinear, spatially dependent, and interdependent electro-thermal degradation processes.
+
+### 2. What contribution does it claim?
+
+The work introduces a spatially resolved 3D+1D (p4D) coupled electro-thermal-aging physics-based model that integrates a Doyle-Fuller-Newman (DFN)-based electrochemical model, a thermal model, and an aging component. The aging module couples multiple interdependent side reactions—solid electrolyte interphase (SEI) growth, lithium plating, and transition-metal dissolution, migration, and deposition—to capture cell-level lithium inventory loss (LLI), loss of active material (LAM), and impedance increase. The model is calibrated against experimental data from an industrial graphite/LFP cell cycled under three CCCV protocols ranging from 10 °C to 60 °C and C/3 to 6C.
+
+### 3. What are its main conclusions?
+
+The spatially resolved model matches experimental degradation rates and predicts both the nonlinear capacity knee and sudden-death behavior. It links these end-of-life phenomena to interconnected knees in LLI and impedance rise driven by localized transport limitations. Specifically, the knee point and sudden death stem from gradual yet abrupt lithium loss caused by continuous lithium plating coupled with impedance growth restricting lithium availability, highlighting the need to model interdependent aging mechanisms to forecast and extend battery lifespan.
 
 ## Run Report
 
 **Search window**: 2026-11-17 to 2026-12-17
-**Raw search results**: 138
-**After deduplication**: 134
-**Not previously pushed**: 115
+**Raw search results**: 140
+**After deduplication**: 135
+**Not previously pushed**: 112
 **Recommended in this run**: 5
 
 | Database | API status | Results | Notes |
 | --- | --- | ---: | --- |
 | OpenAlex | Success | 57 | API called successfully，26 successful request(s) |
-| Crossref | Success | 51 | API called successfully，26 successful request(s) |
-| Semantic Scholar | Partial success | 0 | API called，17 successful request(s)，9 failed request(s) |
+| Crossref | Success | 53 | API called successfully，26 successful request(s) |
+| Semantic Scholar | Partial success | 0 | API called，16 successful request(s)，10 failed request(s) |
 | Elsevier Scopus | Success | 30 | API called successfully，26 successful request(s) |
 
 
-**Journal metrics lookup**: Success; queried 99 journals, matched 101 papers. API called，99 successful request(s)，0 failed request(s)；101 paper(s) matched impact factors
+**Journal metrics lookup**: Success; queried 98 journals, matched 103 papers. API called，98 successful request(s)，0 failed request(s)；103 paper(s) matched impact factors
 
-**DOI webpage reading**: requested for 5 papers; API-confirmed retrieval for 4; 1 unconfirmed. Retrieval does not guarantee full-text access.
+**DOI webpage reading**: requested for 5 papers; API-confirmed retrieval for 5; 0 unconfirmed. Retrieval does not guarantee full-text access.
 
 **Gemini API usage**: Success; attempted 5 papers, 5 succeeded, 0 failed, 0 used rule-based fallback; 5 HTTP requests, 0 rate-limit responses. Gemini enabled; successfully analyzed 5 final recommended papers; 5 HTTP requests, 0 rate-limit responses
